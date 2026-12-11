@@ -1,7 +1,7 @@
 import type { LeadDashboardData } from '../../hooks'
 import { ActivityFeed } from '../dashboard/ActivityFeed'
-import { FollowUpQueue } from '../dashboard/FollowUpQueue'
 import { DashboardHeader } from '../dashboard/DashboardHeader'
+import { FollowUpQueue } from '../dashboard/FollowUpQueue'
 import { PipelineOverview } from '../dashboard/PipelineOverview'
 import { RiskAlerts } from '../dashboard/RiskAlerts'
 import { SourceBreakdown } from '../dashboard/SourceBreakdown'
@@ -11,11 +11,7 @@ import { LeadList } from '../leads/LeadList'
 import { PriorityLeads } from '../leads/PriorityLeads'
 import { SummaryCards } from '../summary/SummaryCards'
 
-type DashboardHomeProps = {
-  dashboard: LeadDashboardData
-}
-
-export function DashboardHome({ dashboard }: DashboardHomeProps) {
+export function DashboardHome({ dashboard }: { dashboard: LeadDashboardData }) {
   return (
     <div className="soft-enter space-y-5">
       <DashboardHeader
@@ -49,14 +45,15 @@ export function DashboardHome({ dashboard }: DashboardHomeProps) {
           <LeadList
             hasActiveFilters={dashboard.hasActiveFilters}
             leads={dashboard.filteredLeads}
+            now={dashboard.now}
             onResetFilters={dashboard.resetFilters}
             onStatusChange={dashboard.updateLeadStatus}
           />
         </div>
 
         <aside className="space-y-4">
-          <ActivityFeed activities={dashboard.activities} />
-          <FollowUpQueue leads={dashboard.followUpLeads} />
+          <ActivityFeed activities={dashboard.activities} now={dashboard.now} />
+          <FollowUpQueue leads={dashboard.followUpLeads} now={dashboard.now} />
           <LeadForm onAddLead={dashboard.addLead} />
           <PriorityLeads leads={dashboard.priorityLeads} />
         </aside>

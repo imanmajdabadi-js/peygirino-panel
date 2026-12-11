@@ -8,21 +8,16 @@ import { SettingsView } from './views/SettingsView'
 export function LeadDashboard() {
   const dashboard = useLeadDashboard()
 
-  if (dashboard.activeView === 'customers') {
-    return <CustomersView dashboard={dashboard} />
+  switch (dashboard.activeView) {
+    case 'customers':
+      return <CustomersView dashboard={dashboard} />
+    case 'followups':
+      return <FollowUpsView dashboard={dashboard} />
+    case 'reports':
+      return <ReportsView dashboard={dashboard} />
+    case 'settings':
+      return <SettingsView />
+    default:
+      return <DashboardHome dashboard={dashboard} />
   }
-
-  if (dashboard.activeView === 'followups') {
-    return <FollowUpsView dashboard={dashboard} />
-  }
-
-  if (dashboard.activeView === 'reports') {
-    return <ReportsView dashboard={dashboard} />
-  }
-
-  if (dashboard.activeView === 'settings') {
-    return <SettingsView />
-  }
-
-  return <DashboardHome dashboard={dashboard} />
 }

@@ -1,19 +1,15 @@
 import type { LeadStatus } from '../../types'
 import { cn, getStatusLabel } from '../../utils'
 
-type StatusBadgeProps = {
-  status: LeadStatus
-}
-
 const statusStyles: Record<LeadStatus, string> = {
-  new: 'bg-[#eff6ff] text-[#1d4ed8]',
-  contacted: 'bg-[#ecfdf3] text-[#027a48]',
-  proposal: 'bg-[#fff7ed] text-[#c2410c]',
-  won: 'bg-[#f0fdf4] text-[#15803d]',
-  lost: 'bg-[#fff1f2] text-[#be123c]',
+  new: 'bg-indigo-100 text-indigo-700',
+  contacted: 'bg-sky-100 text-sky-700',
+  proposal: 'bg-amber-100 text-amber-800',
+  won: 'bg-emerald-100 text-emerald-700',
+  lost: 'bg-rose-100 text-rose-700',
 }
 
-export function StatusBadge({ status }: StatusBadgeProps) {
+export function StatusBadge({ status }: { status: LeadStatus }) {
   return (
     <span
       className={cn(

@@ -49,7 +49,7 @@ export function useLeadDashboard() {
   const resetFilters = useLeadStore((state) => state.resetFilters)
   const setActiveView = useLeadStore((state) => state.setActiveView)
 
-  const now = useMemo(() => new Date(), [leads])
+  const now = useMemo(() => new Date(), [])
 
   const filteredLeads = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase()

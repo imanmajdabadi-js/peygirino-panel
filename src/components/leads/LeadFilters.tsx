@@ -46,19 +46,16 @@ export function LeadFilters({
   onStatusChange,
 }: LeadFiltersProps) {
   return (
-    <section className="rounded-2xl border border-[#e5e7eb] bg-white p-4 shadow-[0_14px_45px_rgba(15,23,42,0.07)]">
+    <section className="glass-card p-5">
       <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-base font-bold text-[#101828]">
-            مدیریت فرصت‌ها
-          </h2>
-          <p className="mt-1 text-sm text-[#667085]">
-            {resultCount} فرصت از {totalCount} فرصت نمایش داده می‌شود
+          <h2 className="text-base font-bold text-slate-900">مدیریت فرصت‌ها</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            {resultCount.toLocaleString('fa-IR')} از {totalCount.toLocaleString('fa-IR')} فرصت نمایش داده می‌شود
           </p>
         </div>
-
         {hasActiveFilters ? (
-          <span className="w-fit rounded-full bg-[#ecfdf3] px-3 py-1 text-xs font-bold text-[#027a48]">
+          <span className="w-fit rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
             فیلتر فعال است
           </span>
         ) : null}
@@ -72,34 +69,22 @@ export function LeadFilters({
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
         />
-
         <SelectInput
           label="وضعیت"
           name="status"
           options={statusOptions}
           value={statusFilter}
-          onChange={(event) =>
-            onStatusChange(event.target.value as LeadStatusFilter)
-          }
+          onChange={(event) => onStatusChange(event.target.value as LeadStatusFilter)}
         />
-
         <SelectInput
           label="ورودی"
           name="source"
           options={sourceOptions}
           value={sourceFilter}
-          onChange={(event) =>
-            onSourceChange(event.target.value as LeadSourceFilter)
-          }
+          onChange={(event) => onSourceChange(event.target.value as LeadSourceFilter)}
         />
-
         <div className="flex items-end">
-          <Button
-            className="w-full"
-            disabled={!hasActiveFilters}
-            variant="secondary"
-            onClick={onReset}
-          >
+          <Button className="w-full" disabled={!hasActiveFilters} variant="secondary" onClick={onReset}>
             پاک کردن
           </Button>
         </div>

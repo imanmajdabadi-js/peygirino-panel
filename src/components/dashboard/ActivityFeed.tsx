@@ -1,79 +1,60 @@
 import { CheckCircle2, Clock3, PlusCircle } from 'lucide-react'
-import type { SalesActivity, SalesActivityTone } from '../../types'
+import type { ActivityTone, SalesActivity } from '../../types'
+import { cn, formatRelativeTime } from '../../utils'
+
+const toneStyles: Record<ActivityTone, string> = {
+  green: 'bg-emerald-100 text-emerald-700',
+  orange: 'bg-amber-100 text-amber-700',
+  blue: 'bg-indigo-100 text-indigo-700',
+}
+
+const toneIcons: Record<ActivityTone, typeof CheckCircle2> = {
+  green: CheckCircle2,
+  orange: Clock3,
+  blue: PlusCircle,
+}
 
 type ActivityFeedProps = {
   activities: SalesActivity[]
+  now: Date
 }
 
-function getActivityIcon(tone: SalesActivityTone) {
-  if (tone === 'green') {
-    return <CheckCircle2 size={18} />
-  }
-
-  if (tone === 'orange') {
-    return <Clock3 size={18} />
-  }
-
-  return <PlusCircle size={18} />
-}
-
-function getActivityColor(tone: SalesActivityTone) {
-  if (tone === 'green') {
-    return 'bg-[#ecfdf3] text-[#027a48]'
-  }
-
-  if (tone === 'orange') {
-    return 'bg-[#fff7ed] text-[#c2410c]'
-  }
-
-  return 'bg-[#eff6ff] text-[#1d4ed8]'
-}
-
-export function ActivityFeed({ activities }: ActivityFeedProps) {
+export function ActivityFeed({ activities, now }: ActivityFeedProps) {
   return (
-    <section className="rounded-2xl border border-[#e5e7eb] bg-white p-4 shadow-[0_14px_45px_rgba(15,23,42,0.07)]">
+    <section className="glass-card p-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-[#101828]">آخرین فعالیت‌ها</h2>
-          <p className="mt-1 text-sm text-[#667085]">
-            تغییرهای مهم مسیر فروش در یک نگاه
-          </p>
+          <h2 className="text-base font-bold text-slate-900">آخرین فعالیت‌ها</h2>
+          <p className="mt-1 text-sm text-slate-500">تغییرهای مهم مسیر فروش</p>
         </div>
-        <span className="rounded-full bg-[#f2f4f7] px-3 py-1 text-sm font-bold text-[#475467]">
-          {activities.length}
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-bold text-slate-600">
+          {activities.length.toLocaleString('fa-IR')}
         </span>
       </div>
 
-      <div className="mt-4 space-y-3">
-        {activities.map((activity) => (
-          <article className="flex gap-3" key={activity.id}>
-            <span
-              className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${getActivityColor(
-                activity.tone,
-              )}`}
-            >
-              {getActivityIcon(activity.tone)}
-            </span>
+      <ol className="mt-4 space-y-4">
+        {activities.map((activity) => {
+          const Icon = toneIcons[activity.tone]
 
-            <div className="min-w-0 flex-1 border-b border-[#f2f4f7] pb-3 last:border-b-0 last:pb-0">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm font-bold text-[#101828]">
-                  {activity.title}
-                </h3>
-                <span className="shrink-0 text-xs text-[#98a2b3]">
-                  {activity.time}
-                </span>
+          return (
+            <li className="flex gap-3" key={activity.id}>
+              <span className={cn('mt-1 flex size-9 shrink-0 items-center justify-center rounded-xl', toneStyles[activity.tone])}>
+                <Icon size={18} />
+              </span>
+              <div className="min-w-0 flex-1 border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-sm font-bold text-slate-900">{activity.title}</h3>
+                  <time className="shrink-0 text-xs text-slate-400">
+                    {formatRelativeTime(activity.occurredAt, now)}
+                  </time>
+                </div>
+                <p className="mt-1 text-sm leading-6 text-slate-600">{activity.description}</p>
+                <p className="mt-1 text-xs font-bold text-slate-500">{activity.leadName}</p>
               </div>
-              <p className="mt-1 text-sm leading-6 text-[#667085]">
-                {activity.description}
-              </p>
-              <p className="mt-1 text-xs font-bold text-[#475467]">
-                {activity.leadName}
-              </p>
-            </div>
-          </article>
-        ))}
-      </div>
+            </li>
+          )
+        })}
+      </ol>
     </section>
   )
 }
